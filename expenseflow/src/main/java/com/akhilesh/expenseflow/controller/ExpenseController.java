@@ -1,7 +1,7 @@
 package com.akhilesh.expenseflow.controller;
 
 import com.akhilesh.expenseflow.dto.ExpenseRequestDTO;
-import com.akhilesh.expenseflow.entity.Expense;
+import com.akhilesh.expenseflow.dto.ExpenseResponseDTO;
 import com.akhilesh.expenseflow.entity.User;
 import com.akhilesh.expenseflow.service.ExpenseService;
 import jakarta.validation.Valid;
@@ -20,26 +20,26 @@ public class ExpenseController {
     private final ExpenseService expenseService;
 
     @PostMapping
-    public ResponseEntity<Expense> createExpense(
+    public ResponseEntity<ExpenseResponseDTO> createExpense(
             @Valid @RequestBody ExpenseRequestDTO request,
             @AuthenticationPrincipal User user) {
 
-        Expense expense =
-                expenseService.createExpense(request, user);
-
-        return ResponseEntity.ok(expense);
+        return ResponseEntity.ok(
+                expenseService.createExpense(request, user)
+        );
     }
 
     @GetMapping
-    public ResponseEntity<List<Expense>> getExpenses(
+    public ResponseEntity<List<ExpenseResponseDTO>> getExpenses(
             @AuthenticationPrincipal User user) {
 
         return ResponseEntity.ok(
                 expenseService.getUserExpenses(user)
         );
     }
+
     @PutMapping("/{id}")
-    public ResponseEntity<Expense> updateExpense(
+    public ResponseEntity<ExpenseResponseDTO> updateExpense(
             @PathVariable Long id,
             @Valid @RequestBody ExpenseRequestDTO request,
             @AuthenticationPrincipal User user) {
@@ -56,6 +56,8 @@ public class ExpenseController {
 
         expenseService.deleteExpense(id, user);
 
-        return ResponseEntity.ok("Expense deleted successfully");
+        return ResponseEntity.ok(
+                "Expense deleted successfully"
+        );
     }
 }
