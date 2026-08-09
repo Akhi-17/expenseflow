@@ -36,4 +36,14 @@ public class GlobalExceptionHandler {
     public ResponseEntity<?> handleInvalidCredential(InvalidCredentialException ex){
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ex.getMessage());
     }
+    @ExceptionHandler(ExpenseNotFoundException.class)
+    public ResponseEntity<?> handleExpenseNotFound(
+            ExpenseNotFoundException ex) {
+
+        Map<String, String> error = new HashMap<>();
+
+        error.put("message", ex.getMessage());
+
+        return ResponseEntity.status(404).body(error);
+    }
 }

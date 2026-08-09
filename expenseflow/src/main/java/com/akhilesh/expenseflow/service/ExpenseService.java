@@ -3,6 +3,7 @@ package com.akhilesh.expenseflow.service;
 import com.akhilesh.expenseflow.dto.ExpenseRequestDTO;
 import com.akhilesh.expenseflow.entity.Expense;
 import com.akhilesh.expenseflow.entity.User;
+import com.akhilesh.expenseflow.exception.ExpenseNotFoundException;
 import com.akhilesh.expenseflow.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -61,7 +62,7 @@ public class ExpenseService {
         Expense expense = expenseRepository
                 .findById(expenseId)
                 .orElseThrow(() ->
-                        new RuntimeException("Expense not found"));
+                        new ExpenseNotFoundException("Expense not found"));
 
         if (!expense.getUser().getId().equals(user.getId())) {
             throw new RuntimeException("You cannot delete this expense");
