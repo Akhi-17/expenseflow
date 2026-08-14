@@ -26,8 +26,9 @@ public class Expense {
     @Column(nullable = false)
     private Double amount;
 
-    @Column(nullable = false)
-    private String category;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
 
     private String description;
 

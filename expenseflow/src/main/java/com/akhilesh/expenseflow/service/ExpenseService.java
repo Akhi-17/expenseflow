@@ -2,9 +2,11 @@ package com.akhilesh.expenseflow.service;
 
 import com.akhilesh.expenseflow.dto.ExpenseRequestDTO;
 import com.akhilesh.expenseflow.dto.ExpenseResponseDTO;
+import com.akhilesh.expenseflow.entity.Category;
 import com.akhilesh.expenseflow.entity.Expense;
 import com.akhilesh.expenseflow.entity.User;
 import com.akhilesh.expenseflow.exception.ExpenseNotFoundException;
+import com.akhilesh.expenseflow.repository.CategoryRepository;
 import com.akhilesh.expenseflow.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,6 +18,7 @@ import java.util.List;
 public class ExpenseService {
 
     private final ExpenseRepository expenseRepository;
+    private final CategoryRepository categoryRepository;
 
     public ExpenseResponseDTO createExpense(
             ExpenseRequestDTO request,
@@ -25,7 +28,12 @@ public class ExpenseService {
 
         expense.setTitle(request.getTitle());
         expense.setAmount(request.getAmount());
-        expense.setCategory(request.getCategory());
+        Category category = categoryRepository
+                .findById(request.getCategoryId())
+                .orElseThrow(() ->
+                        new RuntimeException("Category not found"));
+
+        expense.setCategory(category);
         expense.setDescription(request.getDescription());
         expense.setUser(user);
 
@@ -59,7 +67,12 @@ public class ExpenseService {
 
         expense.setTitle(request.getTitle());
         expense.setAmount(request.getAmount());
-        expense.setCategory(request.getCategory());
+        Category category = categoryRepository
+                .findById(request.getCategoryId())
+                .orElseThrow(() ->
+                        new RuntimeException("Category not found"));
+
+        expense.setCategory(category);
         expense.setDescription(request.getDescription());
 
         Expense updatedExpense =
@@ -92,7 +105,7 @@ public class ExpenseService {
                 expense.getId(),
                 expense.getTitle(),
                 expense.getAmount(),
-                expense.getCategory(),
+                expense.getCategory().getName(),
                 expense.getDescription(),
                 expense.getCreatedAt(),
                 expense.getUpdatedAt()

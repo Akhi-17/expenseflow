@@ -17,8 +17,8 @@ public class ExpenseRequestDTO {
     @Positive(message = "Amount must be greater than 0")
     private Double amount;
 
-    @NotBlank(message = "Category is required")
-    private String category;
+    @NotNull(message = "Category is required")
+    private Long categoryId;
 
     private String description;
 }
