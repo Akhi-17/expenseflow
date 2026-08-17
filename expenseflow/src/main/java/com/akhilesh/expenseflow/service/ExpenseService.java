@@ -1,7 +1,6 @@
 package com.akhilesh.expenseflow.service;
 
-import com.akhilesh.expenseflow.dto.ExpenseRequestDTO;
-import com.akhilesh.expenseflow.dto.ExpenseResponseDTO;
+import com.akhilesh.expenseflow.dto.*;
 import com.akhilesh.expenseflow.entity.Category;
 import com.akhilesh.expenseflow.entity.Expense;
 import com.akhilesh.expenseflow.entity.User;
@@ -109,6 +108,49 @@ public class ExpenseService {
                 expense.getDescription(),
                 expense.getCreatedAt(),
                 expense.getUpdatedAt()
+        );
+    }
+    public Double getTotalExpenses(User user) {
+        return expenseRepository.getTotalExpenses(user.getId());
+    }
+
+    public List<CategoryExpenseSummaryDTO> getExpensesByCategory(User user) {
+
+        return expenseRepository.getExpensesByCategory(user.getId())
+                .stream()
+                .map(result -> new CategoryExpenseSummaryDTO(
+                        (String) result[0],
+                        (Double) result[1]
+                ))
+                .toList();
+    }
+
+    public List<MonthlyExpenseSummaryDTO> getMonthlyExpenses(User user) {
+
+        return expenseRepository.getMonthlyExpenses(user.getId())
+                .stream()
+                .map(result -> new MonthlyExpenseSummaryDTO(
+                        ((Number) result[0]).intValue(),
+                        ((Number) result[1]).intValue(),
+                        ((Number) result[2]).doubleValue()
+                ))
+                .toList();
+    }
+
+    public DashboardResponseDTO getDashboard(User user) {
+
+        Double total = getTotalExpenses(user);
+
+        List<CategoryExpenseSummaryDTO> categorySummary =
+                getExpensesByCategory(user);
+
+        List<MonthlyExpenseSummaryDTO> monthlySummary =
+                getMonthlyExpenses(user);
+
+        return new DashboardResponseDTO(
+                total,
+                categorySummary,
+                monthlySummary
         );
     }
 }
