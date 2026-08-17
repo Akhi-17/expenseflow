@@ -32,4 +32,25 @@ public class CategoryController {
                 categoryService.getAllCategories()
         );
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Category> updateCategory(
+            @PathVariable Long id,
+            @Valid @RequestBody CategoryRequestDTO request) {
+
+        return ResponseEntity.ok(
+                categoryService.updateCategory(id, request)
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteCategory(
+            @PathVariable Long id) {
+
+        categoryService.deleteCategory(id);
+
+        return ResponseEntity.ok(
+                "Category deleted successfully"
+        );
+    }
 }
