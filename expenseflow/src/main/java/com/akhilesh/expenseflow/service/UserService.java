@@ -61,4 +61,43 @@ public class UserService {
            String token = jwtService.generateToken(user.getEmail());
                 return new LoginResponseDTO(token);
     }
+
+    public UserResponseDTO getProfile(User user) {
+
+        UserResponseDTO response = new UserResponseDTO();
+
+        response.setId(user.getId());
+        response.setFullname(user.getFullname());
+        response.setEmail(user.getEmail());
+        response.setRole(user.getRole());
+
+        return response;
+    }
+
+    public UserResponseDTO updateProfile(
+            User user,
+            UserRequestDTO request) {
+
+        user.setFullname(request.getFullname());
+        user.setEmail(request.getEmail());
+
+        if (request.getPassword() != null &&
+                !request.getPassword().isBlank()) {
+
+            user.setPassword(
+                    passwordEncoder.encode(request.getPassword())
+            );
+        }
+
+        User updatedUser = userRepository.save(user);
+
+        UserResponseDTO response = new UserResponseDTO();
+
+        response.setId(updatedUser.getId());
+        response.setFullname(updatedUser.getFullname());
+        response.setEmail(updatedUser.getEmail());
+        response.setRole(updatedUser.getRole());
+
+        return response;
+    }
 }
